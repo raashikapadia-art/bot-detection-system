@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bot Detection System</title>
+<style>
+/* Background and layout */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Card container */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 40px 50px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 350px;
+}
+
+/* Heading */
+.card h2 {
+    margin-bottom: 20px;
+    color: #ffd700;
+}
+
+/* Input fields */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffd700;
+    color: #0f2027;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background-color: #ffb800;
+}
+
+/* Status message */
+#status {
+    margin-top: 20px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Human/Bot colors */
+.human {
+    background-color: #28a745;
+    color: #fff;
+}
+.bot {
+    background-color: #dc3545;
+    color: #fff;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Advanced Bot Detection</h2>
+    <form id="botForm">
+        <input type="text" id="username" placeholder="Enter your username" required>
+        <input type="text" id="typingInput" placeholder="Type something..." required>
+        <button type="submit">Check</button>
+    </form>
+    <div id="status"></div>
+</div>
+
+<script src="{{ url_for('static', filename='botDetection.js') }}"></script>
+</body>
+</html>
